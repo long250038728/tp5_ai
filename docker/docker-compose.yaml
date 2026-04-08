@@ -1,0 +1,26 @@
+version: "2.2"
+services: 
+  web:
+    image: "nginx"
+    mem_limit: "64m"
+    ports: 
+      - "80:80"
+    volumes:
+      - "/Users/linl/Desktop/php_ai:/home/wwwroot"
+      - "/Users/linl/Desktop/zhubaoe/docker/conf.d:/etc/nginx/conf.d"
+    depends_on:  #依赖php
+      - "php"
+  php:
+    mem_limit: "512m"
+    image: "php712"
+    ports: 
+      - "9000:9000"
+    volumes:
+      - "/Users/linl/Desktop/php_ai:/home/wwwroot" 
+    depends_on: 
+      - "redis"
+  redis:
+   mem_limit: "64m"
+   image: "redis"
+   ports:
+      - "6379:6379"
