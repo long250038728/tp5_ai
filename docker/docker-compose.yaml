@@ -6,18 +6,18 @@ services:
     ports: 
       - "80:80"
     volumes:
-      - "/Users/linl/Desktop/php_ai:/home/wwwroot"
-      - "/Users/linl/Desktop/zhubaoe/docker/conf.d:/etc/nginx/conf.d"
+      - "/Users/linl/Desktop/tp5_ai:/home/wwwroot"
+      - "/Users/linl/Desktop/tp5_ai/docker/conf.d:/etc/nginx/conf.d"
     depends_on:  #依赖php
       - "php"
   php:
     mem_limit: "512m"
-    image: "php712"
-    ports: 
+    image: "docker-php:latest"
+    ports:
       - "9000:9000"
     volumes:
-      - "/Users/linl/Desktop/php_ai:/home/wwwroot" 
-    depends_on: 
+      - "/Users/linl/Desktop/tp5_ai:/home/wwwroot"
+    depends_on:
       - "redis"
   redis:
    mem_limit: "64m"

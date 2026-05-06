@@ -1,7 +1,17 @@
-FROM php:7.1.2-fpm
-RUN pecl install redis-4.3.0 \
-  && pecl install mongodb-1.5.3 \
-  && docker-php-ext-enable redis \
-  && docker-php-ext-enable mongodb \
-  && docker-php-ext-install pdo \
-  && docker-php-ext-install pdo_mysql
+FROM php712
+
+# Install Xdebug 2.9.8 from local source (pre-downloaded to avoid network issues)
+COPY xdebug-2.9.8.tgz /tmp/xdebug.tgz
+RUN cd /tmp && tar xzf xdebug.tgz \
+    && cd xdebug-2.9.8 \
+    && phpize \
+    && ./configure \
+    && make \
+    && make install \
+    && rm -rf /tmp/xdebug*
+
+RUN echo "zend_extension=xdebug.so\n\
+xdebug.remote_enable=1\n\
+xdebug.remote_autostart=1\n\
+xdebug.remote_host=host.docker.internal\n\
+xdebug.remote_port=9001" > /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini

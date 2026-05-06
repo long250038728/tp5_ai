@@ -1,3 +1,4 @@
 socrates/
 docker/images/
 .DS_Store
+.idea/
